@@ -661,7 +661,7 @@ let originalNoteText = '';
 
 function openNoteEditor(idx, noteObj) {
   if (activeNote && activeNote.obj === noteObj) {
-    // already open for this note — just reposition
+    // already open for this note, so just reposition
     positionNoteEditor(idx, noteObj);
     return;
   }

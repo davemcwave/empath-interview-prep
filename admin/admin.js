@@ -115,7 +115,7 @@
 
     try {
       // Create a placeholder user doc so admin can add content before client signs in.
-      // Use a temporary ID prefixed with "pending_" — will be migrated to real UID on first sign-in.
+      // Use a temporary ID prefixed with "pending_", which will be migrated to real UID on first sign-in.
       var placeholderId = 'pending_' + Date.now();
       await db.collection('users').doc(placeholderId).set({
         email: email,
@@ -148,7 +148,7 @@
         await secondaryAuth.createUserWithEmailAndPassword(email, password);
         await secondaryAuth.signOut();
 
-        showToast('Client added with password — share it with them');
+        showToast('Client added with password. Share it with them');
       } else if (shouldSendEmail) {
         await auth.sendSignInLinkToEmail(email, {
           url: window.location.origin + '/login/',
@@ -156,7 +156,7 @@
         });
         showToast('Client added and sign-in link sent to ' + email);
       } else {
-        showToast('Client added — they can sign in with Google or request a link');
+        showToast('Client added. They can sign in with Google or request a link');
       }
 
       closeInviteModal();

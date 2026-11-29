@@ -81,7 +81,7 @@
             await placeholderRef.delete();
           }
         } else {
-          // No placeholder — create a fresh user doc
+          // No placeholder, so create a fresh user doc
           await userDocRef.set({
             email: user.email,
             displayName: inviteData.displayName || user.email.split('@')[0],

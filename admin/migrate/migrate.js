@@ -194,7 +194,7 @@
         var sourceDocs = await sourceRef.collection(subName).get();
 
         if (sourceDocs.empty) {
-          updateProgress('&#10003; ' + subName + ' &mdash; nothing to migrate');
+          updateProgress('&#10003; ' + subName + ': nothing to migrate');
           continue;
         }
 
@@ -226,7 +226,7 @@
           docCount++;
         }
 
-        var msg = '&#10003; ' + subName + ' &mdash; moved ' + docCount + ' doc' + (docCount !== 1 ? 's' : '');
+        var msg = '&#10003; ' + subName + ': moved ' + docCount + ' doc' + (docCount !== 1 ? 's' : '');
         if (commentCount > 0) msg += ' + ' + commentCount + ' comment' + (commentCount !== 1 ? 's' : '');
         updateProgress(msg);
       }
@@ -247,7 +247,7 @@
       progressTitle.textContent = 'Migration Error';
       updateProgress('<span style="color:#C62828;">&#10007; Error: ' + esc(err.message) + '</span>');
       updateProgress('Some data may have already been moved. Check both client records.');
-      showToast('Migration failed — see details above');
+      showToast('Migration failed. See details above');
     } finally {
       migrateBtn.disabled = false;
       migrateBtn.textContent = 'Migrate Data';
